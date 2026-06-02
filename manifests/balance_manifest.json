@@ -1,0 +1,54 @@
+{
+  "input_dir": "data/GLC",
+  "output_dir": "data/GLC_balanced",
+  "seed": 42,
+  "strategy": "downsample_each_split_to_smallest_language_count",
+  "created_at": "2026-06-02T12:05:49.434166+00:00",
+  "splits": {
+    "train": {
+      "input_counts": {
+        "de": 93277,
+        "en": 17210,
+        "fy": 47188,
+        "nl": 39948
+      },
+      "output_counts": {
+        "de": 17210,
+        "en": 17210,
+        "fy": 17210,
+        "nl": 17210
+      },
+      "target_count": 17210
+    },
+    "val": {
+      "input_counts": {
+        "de": 5181,
+        "en": 955,
+        "fy": 2620,
+        "nl": 2218
+      },
+      "output_counts": {
+        "de": 955,
+        "en": 955,
+        "fy": 955,
+        "nl": 955
+      },
+      "target_count": 955
+    },
+    "test": {
+      "input_counts": {
+        "de": 5182,
+        "en": 956,
+        "fy": 2621,
+        "nl": 2219
+      },
+      "output_counts": {
+        "de": 956,
+        "en": 956,
+        "fy": 956,
+        "nl": 956
+      },
+      "target_count": 956
+    }
+  }
+}

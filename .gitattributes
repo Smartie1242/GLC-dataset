@@ -1,0 +1,4 @@
+# This lightweight repository intentionally does not track the full GLC text
+# data. If you later choose Git LFS instead of external release archives,
+# uncomment the following line after installing git-lfs:
+# *.txt filter=lfs diff=lfs merge=lfs -text

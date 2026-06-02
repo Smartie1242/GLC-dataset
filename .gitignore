@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+*.pyc
+*.tmp
+
+# Keep this repository lightweight. Put full data archives in releases or an
+# external dataset host, not in Git history.
+data/GLC/
+data/GLC_balanced/
+*.tar
+*.tar.gz
+*.zip
