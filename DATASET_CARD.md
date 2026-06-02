@@ -1,4 +1,4 @@
-# Dataset Card: Germanic Language Cluster
+﻿# Dataset Card: Germanic Language Cluster
 
 ## Purpose
 
@@ -27,5 +27,5 @@ splits and downsampling each split independently to the smallest language count.
 
 ## License And Release Status
 
-Research dataset release candidate. Wikimedia-derived text redistribution terms
-must be confirmed before public release.
+Research dataset release candidate. See `LICENSE.md` for Wikimedia-derived text reuse notes, including CC BY-SA/GFDL context. Redistribution terms must be confirmed before public release.
+

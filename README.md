@@ -1,4 +1,4 @@
-# Germanic Language Cluster Dataset
+﻿# Germanic Language Cluster Dataset
 
 This lightweight repository documents the Germanic Language Cluster (GLC)
 dataset used for similarity-focused language-identification experiments in the
@@ -10,9 +10,7 @@ Hugging Face Datasets, then reference those archives from this repository.
 
 ## Status And License
 
-Research dataset release candidate. Redistribution terms for Wikimedia-derived
-text must be confirmed before public release. Until that is resolved, treat this
-repository as research-use material rather than an openly licensed dataset.
+Research dataset release candidate. Reuse is governed by the terms described in `LICENSE.md`, including the Wikimedia CC BY-SA/GFDL context for source text. Until redistribution terms are confirmed for public release, treat this repository as research-use material rather than a generic permissive open-data release.
 
 ## Dataset Structure
 
@@ -90,3 +88,4 @@ sha256sum GLC-dataset-v1.tar.gz > GLC-dataset-v1.tar.gz.sha256
 ```
 
 Avoid committing `.zip`, `.tar`, or `.tar.gz` archives directly to Git history.
+
