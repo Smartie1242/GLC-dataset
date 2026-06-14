@@ -1,31 +1,30 @@
-﻿# Dataset Card: Germanic Language Cluster
+# Dataset Card: Germanic Language Cluster
 
 ## Purpose
 
-Similarity-focused language-identification dataset for Dutch, German, Frisian,
+Similarity-focused language-identification data for Dutch, German, Frisian,
 and English.
 
-## Source
+## Source And Processing
 
-Wikimedia-derived text processed into Resiliparse's `language/split.txt`
-dataset format.
+Wikimedia article dump slices are extracted with WikiExtractor and converted
+with `resiliparse lang create-dataset --min-examples 5000` into the
+`language/split.txt` format. The repository contains manifests and rebuild
+instructions rather than the full corpus.
 
-## Languages
+## Splits And Counts
 
-Dutch (`nl`), German (`de`), Frisian (`fy`), and English (`en`).
+The direct train counts are 93,277 German, 17,210 English, 47,188 Frisian, and
+39,948 Dutch. Validation counts are 5,181, 955, 2,620, and 2,218; test counts
+are 5,182, 956, 2,621, and 2,219, respectively.
 
 ## Recommended Evaluation Dataset
 
-Use the balanced version at `data/GLC_balanced/` for experiments where each
-language should contribute equally. The full data is not stored in this Git
-repository; see `README.md` for rebuild and archive publication instructions.
-
-## Balancing
-
-The balanced dataset was created with seed `42`, preserving train/validation/test
-splits and downsampling each split independently to the smallest language count.
+Use `data/GLC_balanced/`. Seed-42 balancing preserves the train, validation,
+and test splits and downsamples each language to 17,210, 955, and 956 rows per
+split, respectively.
 
 ## License And Release Status
 
-Research dataset release candidate. See `LICENSE.md` for Wikimedia-derived text reuse notes, including CC BY-SA/GFDL context. Redistribution terms must be confirmed before public release.
-
+Research dataset release candidate. See `LICENSE.md` for Wikimedia-derived text
+reuse and attribution notes. Confirm redistribution terms before public release.

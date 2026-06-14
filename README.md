@@ -1,91 +1,111 @@
-﻿# Germanic Language Cluster Dataset
+# Germanic Language Cluster Dataset
 
-This lightweight repository documents the Germanic Language Cluster (GLC)
-dataset used for similarity-focused language-identification experiments in the
-Resiliparse research project.
+The Germanic Language Cluster (GLC) dataset supports similarity-focused
+language-identification experiments in the
+[Resiliparse research project](https://github.com/Smartie1242/resiliparse-research).
 
-The full text dataset is intentionally not stored in Git. Publish large dataset
-archives as release assets or through a dataset host such as Zenodo, OSF, or
-Hugging Face Datasets, then reference those archives from this repository.
+The full text corpus is intentionally not stored in Git. This repository keeps
+the dataset card, reproducibility instructions, source checksums, balancing
+manifest, and publication placeholders. Publish the corpus as release assets or
+through a dataset host and add the stable archive URL and checksum here.
 
 ## Status And License
 
-Research dataset release candidate. Reuse is governed by the terms described in `LICENSE.md`, including the Wikimedia CC BY-SA/GFDL context for source text. Until redistribution terms are confirmed for public release, treat this repository as research-use material rather than a generic permissive open-data release.
+This is a research dataset release candidate. `LICENSE.md` describes the
+Wikimedia CC BY-SA/GFDL context. Confirm redistribution, attribution, and
+share-alike requirements before publishing the full text archive.
 
-## Dataset Structure
-
-When materialized, the dataset uses this layout:
+## Dataset Layout
 
 ```text
 data/GLC/<language>/<split>.txt
 data/GLC_balanced/<language>/<split>.txt
 ```
 
-Languages:
+Languages are Dutch (`nl`), German (`de`), Frisian (`fy`), and English (`en`).
+Each language has `train.txt`, `val.txt`, and `test.txt`.
 
-- `nl`: Dutch
-- `de`: German
-- `fy`: Frisian
-- `en`: English
+Verified line counts:
 
-Splits:
+| Split | de | en | fy | nl | Balanced per language |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| train | 93,277 | 17,210 | 47,188 | 39,948 | 17,210 |
+| val | 5,181 | 955 | 2,620 | 2,218 | 955 |
+| test | 5,182 | 956 | 2,621 | 2,219 | 956 |
 
-- `train.txt`
-- `val.txt`
-- `test.txt`
+Balancing uses seed 42 and independently downsamples each split to its smallest
+language count. Use `data/GLC_balanced` for equal-language experiments.
 
-## Files In This Repository
+## Rebuild The Source Dataset
 
-- `README.md`: rebuild and publication instructions.
-- `DATASET_CARD.md`: short dataset card.
-- `manifests/source_file_manifest.csv`: file paths, sizes, and SHA-256 hashes
-  from the local source copy used when this release candidate was prepared.
-- `manifests/balance_manifest.json`: balancing seed, strategy, counts, and
-  timestamp from the balanced dataset.
-- `scripts/rebuild_balanced_glc.sh`: helper for rerunning deterministic
-  balancing from the Resiliparse research repository.
-- `data/.gitkeep`: placeholder; full data is not committed.
-
-## Rebuilding The Dataset
-
-Create the direct GLC dataset from Wikimedia-derived source material with
-Resiliparse:
+Download the Wikimedia article dump slices used by the research workflow:
 
 ```bash
-resiliparse lang create-dataset <source-inputs> --output data/GLC
+mkdir -p data/archive/wiki_dumps
+cd data/archive/wiki_dumps
+
+wget https://dumps.wikimedia.org/enwiki/latest/enwiki-latest-pages-articles-multistream1.xml-p1p41242.bz2
+wget https://dumps.wikimedia.org/dewiki/latest/dewiki-latest-pages-articles-multistream1.xml-p1p297012.bz2
+wget https://dumps.wikimedia.org/nlwiki/latest/nlwiki-latest-pages-articles-multistream1.xml-p1p134538.bz2
+wget https://dumps.wikimedia.org/fywiki/latest/fywiki-latest-pages-articles-multistream.xml.bz2
 ```
 
-Then balance it from the Resiliparse research repository's `code/` directory:
+Extract the dumps with WikiExtractor:
 
 ```bash
-python -m rsp.cli.balance_glc --input data/GLC --output data/GLC_balanced --seed 42
+pip install wikiextractor
+mkdir -p data/archive/extracted/wiki_extracts
+
+for file in data/archive/wiki_dumps/*.bz2; do
+  lang=$(basename "$file" | cut -d- -f1)
+  python -m wikiextractor.WikiExtractor \
+    -o "data/archive/extracted/wiki_extracts/$lang" \
+    --json "$file"
+done
 ```
 
-Or use the helper from this repository:
+Create the direct Resiliparse dataset:
+
+```bash
+pip install "resiliparse[cli]"
+resiliparse lang create-dataset \
+  --min-examples 5000 \
+  data/archive/extracted/wiki_extracts \
+  data/GLC
+```
+
+Balance it with [`rsp_eval`](https://github.com/Smartie1242/rsp_eval):
+
+```bash
+python -m rsp.cli.balance_glc \
+  --input data/GLC \
+  --output data/GLC_balanced \
+  --seed 42
+```
+
+When the research repository is available locally, the helper runs the same
+command from its `code/` directory:
 
 ```bash
 scripts/rebuild_balanced_glc.sh /path/to/resiliparse-research/code
 ```
 
-Balancing preserves the `language/split.txt` layout and independently
-downsamples each split to the smallest language count in that split.
+## Integrity Metadata
 
-## Publishing The Full Data
+- `manifests/source_file_manifest.csv` is the authoritative release-candidate
+  record of path, byte size, and SHA-256 for the direct and balanced files.
+- `manifests/balance_manifest.json` is the authoritative record of the seed,
+  strategy, source counts, output counts, and generation timestamp.
+- Recalculate archive hashes before release; do not assume a compressed archive
+  hash from the individual-file manifest.
 
-Recommended publication route:
-
-1. Create a compressed archive outside this Git repository.
-2. Upload the archive to Zenodo, OSF, Hugging Face Datasets, or a GitHub/GitLab
-   release.
-3. Record the archive URL, DOI if available, and SHA-256 checksum in this
-   README.
-
-Example:
+## Publish The Full Data
 
 ```bash
 tar -czf GLC-dataset-v1.tar.gz data/GLC data/GLC_balanced
 sha256sum GLC-dataset-v1.tar.gz > GLC-dataset-v1.tar.gz.sha256
 ```
 
-Avoid committing `.zip`, `.tar`, or `.tar.gz` archives directly to Git history.
-
+Upload the archive to Zenodo, OSF, Hugging Face Datasets, or a GitHub release.
+Then record the archive URL, DOI if available, release tag/commit, and SHA-256
+in this README. Avoid committing large archives to ordinary Git history.
